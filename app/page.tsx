@@ -13,7 +13,7 @@ export default function VideoDownloader() {
     setLoading(true)
 
     try {
-      const res = await fetch(`/api/download`, {
+      const res = await fetch(process.env.BACKEND_URL || "", {
         method: "POST",
         headers: {
           'Content-Type': 'application/json'

@@ -1,5 +1,4 @@
 import { spawn } from 'child_process'
-import ytdl from 'ytdl-core'
 
 function nodeToWebStream(nodeStream: NodeJS.ReadableStream): ReadableStream {
   return new ReadableStream({
@@ -30,7 +29,7 @@ export async function POST(request: Request) {
         'Content-Type': 'video/mp4'
       }
     })
-  } catch (err: any) {
+  } catch (err: unknown) {
     console.error('Download error:', err)
     return new Response(
       JSON.stringify({ error: 'internal error', details: String(err) }),

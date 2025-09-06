@@ -42,8 +42,10 @@ export default function VideoDownloader() {
       link.download = filename
       link.click()
       URL.revokeObjectURL(link.href)
-    } catch (e: any) {
-      setError(e.message)
+    } catch (e: unknown) {
+      if(e instanceof Error){
+        setError(e.message)
+      }
     } finally {
       setLoading(false)
     }
